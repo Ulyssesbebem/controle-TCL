@@ -155,5 +155,10 @@ object Keys {
     const val CH_UP = 166
     const val CH_DOWN = 167
     const val SETTINGS = 176
+    const val TV = 170
     const val TV_INPUT = 178
+    const val HDMI1 = 243
+    const val HDMI2 = 244
+    const val HDMI3 = 245
+    const val HDMI4 = 246
 }

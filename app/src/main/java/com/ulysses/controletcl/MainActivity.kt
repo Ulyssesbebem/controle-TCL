@@ -388,6 +388,18 @@ class MainActivity : Activity(), RemoteClient.Listener {
             .show()
     }
 
+    // ---------------- entradas ----------------
+
+    private fun showInputs() {
+        val options = arrayOf("HDMI 1", "HDMI 2", "HDMI 3", "HDMI 4", "TV (antena)", "Painel de entradas da TV")
+        val codes = intArrayOf(Keys.HDMI1, Keys.HDMI2, Keys.HDMI3, Keys.HDMI4, Keys.TV, Keys.TV_INPUT)
+        AlertDialog.Builder(this)
+            .setTitle("Entrada (source)")
+            .setItems(options) { _, which -> sendKey(codes[which]) }
+            .setNegativeButton("Fechar", null)
+            .show()
+    }
+
     // ---------------- texto ----------------
 
     private fun sendText() {
@@ -439,7 +451,7 @@ class MainActivity : Activity(), RemoteClient.Listener {
         // liga, entrada, configurações
         addRow(root, row(52,
             keyButton("⏻", Keys.POWER, RED, 22f),
-            keyButton("Entrada", Keys.TV_INPUT, size = 15f),
+            button("Entrada", BTN, 15f) { showInputs() },
             keyButton("⚙", Keys.SETTINGS, size = 22f)
         ), 18)
 
